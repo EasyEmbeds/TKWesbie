@@ -6,9 +6,9 @@
     <title>ZET | Division — Emergency Hamburg</title>
 
     <!-- TAB ICON -->
-    <link rel="icon" type="image/webp" href="https://files.catbox.moe/4amz41.webp" />
-    <link rel="shortcut icon" type="image/webp" href="https://files.catbox.moe/4amz41.webp" />
-    <link rel="apple-touch-icon" href="https://files.catbox.moe/4amz41.webp" />
+    <link rel="icon" type="image/png" href="https://gcdnb.pbrd.co/images/WG5sLCyr3Z_a.png" />
+    <link rel="shortcut icon" type="image/png" href="https://gcdnb.pbrd.co/images/WG5sLCyr3Z_a.png" />
+    <link rel="apple-touch-icon" href="https://gcdnb.pbrd.co/images/WG5sLCyr3Z_a.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -115,7 +115,7 @@
             transition-delay: 400ms;
         }
 
-        /* ── NAV (unchanged) ── */
+        /* ── NAV ── */
         nav {
             position: fixed;
             top: 0;
@@ -306,7 +306,6 @@
         .hero-logo-wrap {
             position: relative;
             margin-bottom: 28px;
-            /* ── FLOATING ANIMATION ── */
             animation: float 3s ease-in-out infinite;
         }
 
@@ -340,7 +339,6 @@
             }
         }
 
-        /* ── SHIMMER EFFECT ON THE LOGO ── */
         .hero-logo {
             position: relative;
             width: 160px;
@@ -353,10 +351,8 @@
                 box-shadow 0.5s;
             display: block;
             overflow: hidden;
-            /* needed for pseudo-element */
         }
 
-        /* Shimmer overlay */
         .hero-logo::after {
             content: '';
             position: absolute;
@@ -559,6 +555,61 @@
             background: linear-gradient(to right, transparent, var(--border), transparent);
         }
 
+        /* ── MEETINGS / GALLERY ── */
+        .gallery-section {
+            background: var(--bg-off);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            transition: all 0.35s;
+        }
+        .gallery-item:hover {
+            border-color: var(--border-green);
+            box-shadow: var(--shadow-md), 0 0 0 3px var(--green-light);
+            transform: translateY(-4px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-caption {
+            padding: 14px 18px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-sec);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .gallery-caption .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ── MEDIA SECTION ── */
         .media-section {
             background: var(--bg);
         }
@@ -617,6 +668,7 @@
             letter-spacing: 0.5px;
         }
 
+        /* ── APPLICATION ── */
         .app-section {
             background: var(--bg);
         }
@@ -687,6 +739,7 @@
             font-weight: 600;
         }
 
+        /* ── ROBLOX GROUP ── */
         .group-section {
             background: var(--bg-off);
         }
@@ -739,6 +792,7 @@
             margin-bottom: 20px;
         }
 
+        /* ── DISCORD WIDGET ── */
         .discord-widget-section {
             background: var(--bg);
         }
@@ -763,6 +817,7 @@
             background: #0a0f0a;
         }
 
+        /* ── JOIN CTA ── */
         .join-section {
             background: #050805;
             text-align: center;
@@ -803,6 +858,7 @@
             z-index: 1;
         }
 
+        /* ── FOOTER ── */
         footer {
             padding: 32px 24px;
             background: var(--bg);
@@ -841,6 +897,141 @@
             color: var(--green);
         }
 
+        /* ════════════════════════════════════════════
+           ── DISCORD HOVER REMINDER POPUP ──
+           ════════════════════════════════════════════ */
+        .discord-hover-trigger {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .discord-hover-popup {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            background: rgba(10, 15, 10, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(46, 204, 113, 0.4);
+            border-radius: 16px;
+            padding: 20px 28px;
+            min-width: 320px;
+            max-width: 420px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(46, 204, 113, 0.1);
+            display: none;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            animation: popupSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .discord-hover-popup.show {
+            display: flex;
+        }
+
+        @keyframes popupSlideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .discord-hover-popup .popup-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .discord-hover-popup .popup-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .discord-hover-popup .popup-title span {
+            color: var(--green);
+        }
+
+        .discord-hover-popup .popup-members {
+            font-size: 12px;
+            color: var(--text-sec);
+            letter-spacing: 0.3px;
+        }
+
+        .discord-hover-popup .popup-members strong {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .discord-hover-popup .popup-close {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.25s;
+            font-family: 'Poppins', sans-serif;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .discord-hover-popup .popup-close:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .discord-hover-popup .popup-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 18px;
+            background: var(--green);
+            color: #0a0f0a;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .discord-hover-popup .popup-btn:hover {
+            background: var(--green-hover);
+            box-shadow: var(--shadow-green);
+            transform: translateY(-1px);
+        }
+
+        .discord-hover-popup .popup-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .discord-hover-popup .popup-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ── RESPONSIVE ── */
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
@@ -848,7 +1039,8 @@
             .mobile-toggle {
                 display: flex;
             }
-            .media-grid {
+            .media-grid,
+            .gallery-grid {
                 grid-template-columns: 1fr;
             }
             .hero-logo {
@@ -871,6 +1063,21 @@
             .widget-wrapper iframe {
                 height: 350px;
             }
+            .discord-hover-popup {
+                min-width: unset;
+                max-width: 90%;
+                padding: 16px 20px;
+                bottom: 20px;
+                flex-wrap: wrap;
+            }
+            .discord-hover-popup .popup-row {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .discord-hover-popup .popup-btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
         @media (min-width: 769px) {
             .mobile-toggle {
@@ -884,9 +1091,13 @@
             .media-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
         @media (max-width: 600px) {
-            .media-grid {
+            .media-grid,
+            .gallery-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -903,16 +1114,19 @@
         <!-- NAV -->
         <nav id="navbar">
             <a href="#" class="nav-brand">
-                <img src="https://files.catbox.moe/4amz41.webp" alt="ZET Logo" />
+                <img src="https://gcdnb.pbrd.co/images/WG5sLCyr3Z_a.png" alt="ZET Logo" />
                 <span class="nav-brand-text"><span>ZET</span> | Division</span>
             </a>
             <div class="nav-links">
                 <a href="#media">Media</a>
+                <a href="#meetings">Meetings</a>
                 <a href="#apply">Apply</a>
                 <a href="#group">Group</a>
-                <a href="#discord">Discord</a>
+                <!-- ── DISCORD NAV LINK (HOVER TRIGGER) ── -->
+                <a href="#discord" class="discord-hover-trigger" id="discordNavTrigger">Discord</a>
             </div>
-            <a href="https://discord.gg/aagBNu6F6U" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            <!-- ── DISCORD CTA BUTTON (HOVER TRIGGER) ── -->
+            <a href="https://discord.gg/aagBNu6F6U" target="_blank" rel="noopener noreferrer" class="nav-cta discord-hover-trigger" id="discordCtaTrigger">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
                 Discord
             </a>
@@ -923,6 +1137,7 @@
 
         <div class="mobile-menu" id="mobileMenu">
             <a href="#media" onclick="closeMobile()">Media</a>
+            <a href="#meetings" onclick="closeMobile()">Meetings</a>
             <a href="#apply" onclick="closeMobile()">Apply</a>
             <a href="#group" onclick="closeMobile()">Group</a>
             <a href="#discord" onclick="closeMobile()">Discord</a>
@@ -933,8 +1148,7 @@
         <section class="hero" id="hero">
             <div class="hero-logo-wrap reveal">
                 <div class="hero-logo-ring"></div>
-                <!-- ── LOGO WITH FLOATING + SHIMMER (applied via CSS) ── -->
-                <img src="https://files.catbox.moe/4amz41.webp" alt="ZET Division Logo" class="hero-logo" width="160" height="160" />
+                <img src="https://gcdnb.pbrd.co/images/WG5sLCyr3Z_a.png" alt="ZET Division Logo" class="hero-logo" width="160" height="160" />
             </div>
             <div class="hero-tag reveal d1">Emergency Hamburg</div>
             <h1 class="hero-title reveal d2">
@@ -945,7 +1159,8 @@
                 ZET is a dominant force in Emergency Hamburg. <strong>We grind, we war, we control the streets.</strong> Join if you're ready.
             </p>
             <div class="hero-buttons reveal d4">
-                <a href="https://discord.gg/aagBNu6F6U" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+                <!-- ── DISCORD HERO BUTTON (HOVER TRIGGER) ── -->
+                <a href="https://discord.gg/aagBNu6F6U" target="_blank" rel="noopener noreferrer" class="btn btn-green discord-hover-trigger" id="discordHeroTrigger">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
                     JOIN DISCORD
                 </a>
@@ -955,6 +1170,39 @@
                 </a>
             </div>
         </section>
+
+        <!-- MEETINGS -->
+        <section class="gallery-section section-pad" id="meetings">
+            <div class="container">
+                <div class="text-center">
+                    <div class="section-label center reveal">Gallery</div>
+                    <h2 class="section-heading reveal d1">ZET <span class="hl">OFFICIAL MEETINGS</span></h2>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item reveal d2">
+                        <img src="https://gcdnb.pbrd.co/images/3-Hw_vGCaTuK.png" alt="ZET Official Meeting 1" loading="lazy" />
+                        <div class="gallery-caption">
+                            <span class="dot"></span> ZET Official Meeting 1
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal d3">
+                        <img src="https://gcdnb.pbrd.co/images/94E6_l4jnPpI.png" alt="ZET Official Meeting 2" loading="lazy" />
+                        <div class="gallery-caption">
+                            <span class="dot"></span> ZET Official Meeting 2
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal d4">
+                        <img src="https://gcdnb.pbrd.co/images/_wmaZqYFJ6HH.png" alt="ZET Official Meeting 3" loading="lazy" />
+                        <div class="gallery-caption">
+                            <span class="dot"></span> ZET Official Meeting 3
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
 
         <!-- MEDIA -->
         <section class="media-section section-pad" id="media">
@@ -1077,7 +1325,8 @@
                 <h2 class="section-heading reveal d1" style="color:#fff">Join the <span class="hl">Division</span></h2>
                 <p class="section-sub center reveal d2">Step into the thunder. Link up with the crew and start making moves in Hamburg today.</p>
                 <div class="join-buttons reveal d3">
-                    <a href="https://discord.gg/aagBNu6F6U" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+                    <!-- ── DISCORD JOIN BUTTON (HOVER TRIGGER) ── -->
+                    <a href="https://discord.gg/aagBNu6F6U" target="_blank" rel="noopener noreferrer" class="btn btn-green discord-hover-trigger" id="discordJoinTrigger">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
                         JOIN DISCORD
                     </a>
@@ -1100,6 +1349,25 @@
             </div>
         </footer>
 
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         ── DISCORD HOVER POPUP (GLASSMORPHISM) ──
+         ════════════════════════════════════════════ -->
+    <div class="discord-hover-popup" id="discordHoverPopup">
+        <div class="popup-content">
+            <div class="popup-title">🚀 Join <span>Discord</span></div>
+            <div class="popup-members">
+                <strong id="popupOnlineCount">Loading...</strong> members are online right now!
+            </div>
+        </div>
+        <div class="popup-row">
+            <a href="https://discord.gg/aagBNu6F6U" target="_blank" rel="noopener noreferrer" class="popup-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                Join Now
+            </a>
+            <button class="popup-close" id="popupCloseBtn" aria-label="Close reminder">✕</button>
+        </div>
     </div>
 
     <script>
@@ -1137,6 +1405,97 @@
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+
+        // ════════════════════════════════════════════
+        //  DISCORD LIVE MEMBER COUNT
+        // ════════════════════════════════════════════
+        const SERVER_ID = '1478711010092388392';
+
+        async function fetchDiscordMembers() {
+            try {
+                const res = await fetch(`https://discord.com/api/guilds/${SERVER_ID}/widget.json`);
+                if (!res.ok) throw new Error('Failed to fetch');
+                const data = await res.json();
+                const count = data.presence_count || 0;
+                return count;
+            } catch (err) {
+                console.warn('Discord API fallback:', err);
+                return null;
+            }
+        }
+
+        // ── UPDATE POPUP ONLINE COUNT ──
+        async function updatePopupCount() {
+            const countEl = document.getElementById('popupOnlineCount');
+            const count = await fetchDiscordMembers();
+            if (count !== null) {
+                countEl.textContent = count;
+            } else {
+                countEl.textContent = '🔥';
+            }
+        }
+
+        // ── DISCORD HOVER POPUP ──
+        const popup = document.getElementById('discordHoverPopup');
+        const closeBtn = document.getElementById('popupCloseBtn');
+        let popupTimeout;
+        let isPopupVisible = false;
+
+        // Check if user closed it before (session)
+        const isClosed = sessionStorage.getItem('discordHoverClosed') === 'true';
+
+        function showPopup() {
+            if (isClosed) return;
+            if (isPopupVisible) return;
+            isPopupVisible = true;
+            popup.classList.add('show');
+            // Update count when showing
+            updatePopupCount();
+        }
+
+        function hidePopup() {
+            isPopupVisible = false;
+            popup.classList.remove('show');
+        }
+
+        // ── HOVER TRIGGERS ──
+        const triggers = document.querySelectorAll('.discord-hover-trigger');
+
+        triggers.forEach(trigger => {
+            trigger.addEventListener('mouseenter', () => {
+                clearTimeout(popupTimeout);
+                showPopup();
+            });
+
+            trigger.addEventListener('mouseleave', () => {
+                clearTimeout(popupTimeout);
+                popupTimeout = setTimeout(() => {
+                    hidePopup();
+                }, 300);
+            });
+        });
+
+        // ── POPUP HOVER (keep open when hovering popup itself) ──
+        popup.addEventListener('mouseenter', () => {
+            clearTimeout(popupTimeout);
+        });
+
+        popup.addEventListener('mouseleave', () => {
+            clearTimeout(popupTimeout);
+            popupTimeout = setTimeout(() => {
+                hidePopup();
+            }, 300);
+        });
+
+        // ── CLOSE BUTTON ──
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sessionStorage.setItem('discordHoverClosed', 'true');
+            hidePopup();
+        });
+
+        // ── INITIAL POPUP COUNT ──
+        updatePopupCount();
 
         // ════════════════════════════════════════════
         //  ANIMATED PARTICLE BACKGROUND
